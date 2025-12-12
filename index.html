@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Faiza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-gold: #D4AF37;
+            --soft-pink: #FDF2F5;
+            --deep-rose: #C2768E;
+            --text-dark: #2C2C2C;
+            --text-light: #5A5A5A;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --font-heading: 'Playfair Display', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: var(--text-dark);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--text-dark);
+        }
+
+        .script-font {
+            font-family: var(--font-script);
+            color: var(--deep-rose);
+        }
+
+        /* --- ANIMATION KEYFRAMES --- */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+        @keyframes kenBurns { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        /* --- UTILITIES --- */
+        .hidden { display: none !important; opacity: 0; }
+        .fade-in-up { animation: fadeInUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        
+        section {
+            min-height: 100vh;
+            padding: 4rem 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- LAYER 1: LOCK SCREEN --- */
+        #lock-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(245, 240, 242, 0.98);
+            backdrop-filter: blur(15px);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease;
+        }
+
+        .lock-container {
+            text-align: center;
+            max-width: 400px;
+            padding: 2rem;
+        }
+
+        .lock-input {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--deep-rose);
+            padding: 10px;
+            font-size: 1.5rem;
+            text-align: center;
+            font-family: var(--font-heading);
+            color: var(--text-dark);
+            margin: 20px 0;
+            outline: none;
+            width: 80%;
+            letter-spacing: 3px;
+        }
+
+        .unlock-btn {
+            background: var(--deep-rose);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .unlock-btn:hover { transform: scale(1.05); }
+        .error-msg { color: #d32f2f; margin-top: 10px; font-size: 0.9rem; min-height: 20px; }
+
+        /* --- LAYER 2: WELCOME HERO --- */
+        #welcome {
+            background: radial-gradient(circle at center, #fff5f8 0%, #fff 100%);
+            text-align: center;
+        }
+
+        .hero-img-container {
+            width: 280px;
+            height: 380px;
+            overflow: hidden;
+            border-radius: 150px 150px 20px 20px;
+            box-shadow: var(--shadow);
+            margin: 2rem auto;
+            border: 8px solid white;
+            position: relative;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: kenBurns 20s infinite alternate;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: -webkit-linear-gradient(45deg, #C2768E, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- LAYER 3: MEMORY GALLERY --- */
+        #gallery { background: #fff; }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover { transform: translateY(-10px); }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        /* --- LAYER 4: SLIDESHOW --- */
+        #slideshow-layer {
+            padding: 0;
+            height: 60vh;
+            overflow: hidden;
+        }
+        
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slide.active { opacity: 1; animation: kenBurns 15s infinite alternate; }
+
+        /* --- LAYER 5: TIMELINE --- */
+        #timeline { background: linear-gradient(to bottom, #fff, #fdf2f5); }
+        
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--primary-gold);
+            top: 0; bottom: 0; left: 50%;
+            margin-left: -1px;
+        }
+        
+        .timeline-card {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            box-sizing: border-box;
+            opacity: 0; /* JS handles reveal */
+            transition: all 0.8s ease;
+        }
+        
+        .timeline-card.visible { opacity: 1; transform: translateY(0); }
+        .timeline-card.left { left: 0; text-align: right; }
+        .timeline-card.right { left: 50%; }
+        
+        .content-box {
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        /* --- LAYER 6: BIRTHDAY MESSAGE --- */
+        #message {
+            background: url('https://www.transparenttextures.com/patterns/cubes.png'), linear-gradient(135deg, #fdfbfb, #e6e9f0);
+            text-align: center;
+        }
+
+        .message-paper {
+            background: white;
+            padding: 4rem;
+            max-width: 800px;
+            border-radius: 4px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .typewriter-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            font-family: var(--font-heading);
+            min-height: 200px;
+            white-space: pre-wrap;
+        }
+
+        /* --- LAYER 7: INTERACTIVE --- */
+        #interactive {
+            text-align: center;
+        }
+        
+        .magic-btn {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 105, 135, 0.3);
+            transition: transform 0.1s;
+        }
+        
+        .magic-btn:active { transform: scale(0.95); }
+
+        /* --- LAYER 8: GRAND REVEAL --- */
+        #reveal {
+            background: #000;
+            color: white;
+            overflow: hidden;
+        }
+        
+        .reveal-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .reveal-img {
+            max-width: 90%;
+            height: auto;
+            max-height: 60vh;
+            border: 10px solid rgba(255,255,255,0.1);
+            border-radius: 5px;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- LAYER 9: SECRET LAYER --- */
+        #secret-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(20, 10, 20, 0.95);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .secret-content {
+            background: #1a1a1a;
+            border: 1px solid var(--primary-gold);
+            padding: 40px;
+            max-width: 700px;
+            color: #e0e0e0;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+        }
+        
+        .bengali-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            text-align: justify;
+        }
+
+        .close-secret {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: var(--primary-gold);
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .secret-trigger {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 20px;
+            color: rgba(255, 192, 203, 0.5);
+            cursor: pointer;
+            z-index: 999;
+            transition: color 0.3s;
+            animation: pulse 2s infinite;
+        }
+        .secret-trigger:hover { color: var(--deep-rose); }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 2.5rem; }
+            .timeline-container::after { left: 31px; }
+            .timeline-card { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-card.left, .timeline-card.right { left: 0%; text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen">
+        <div class="lock-container">
+            <h2 style="font-size: 2rem; color: var(--deep-rose);">Our Special Day</h2>
+            <p style="margin-top:10px; color: var(--text-light);">Enter our anniversary date (DD-MM-YYYY)</p>
+            <input type="text" id="passwordInput" class="lock-input" placeholder="00-00-0000" maxlength="10">
+            <div class="error-msg" id="errorMsg"></div>
+            <button class="unlock-btn" onclick="checkPassword()">Unlock My Heart</button>
+        </div>
+    </div>
+
+    <main id="main-content" class="hidden">
+
+        <section id="welcome">
+            <div class="hero-text fade-in-up">
+                <span class="script-font" style="font-size: 2.5rem;">My Dearest</span>
+                <h1>Happy Birthday Faiza</h1>
+            </div>
+            <div class="hero-img-container fade-in-up delay-1">
+                <img src="https://i.postimg.cc/qRDz1XZx/Whats-App-Image-2025-12-12-at-11-31-11-PM.jpg" alt="Faiza" class="hero-img">
+            </div>
+            <p class="fade-in-up delay-2" style="margin-top: 1rem; letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem;">Dec 14th • My World</p>
+        </section>
+
+        <section id="gallery">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 2.5rem;">Captured Moments</h2>
+                <div style="width: 50px; height: 3px; background: var(--primary-gold); margin: 10px auto;"></div>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in-up">
+                    <img src="https://i.postimg.cc/mg4CzVxx/Whats-App-Image-2025-12-06-at-10-31-07-PM-(3).jpg" alt="Memory 1">
+                </div>
+                <div class="gallery-item fade-in-up delay-1">
+                    <img src="https://i.postimg.cc/Z0tYQfP8/Whats-App-Image-2025-12-06-at-10-31-09-PM-(3).jpg" alt="Memory 2">
+                </div>
+                <div class="gallery-item fade-in-up delay-2">
+                    <img src="https://i.postimg.cc/JnpB9Wtq/Whats-App-Image-2025-12-12-at-11-31-12-PM-(1).jpg" alt="Memory 3">
+                </div>
+            </div>
+        </section>
+
+        <section id="slideshow-layer">
+            <div class="slide-container" id="slideshow">
+                <div class="slide active" style="background-image: url('https://i.postimg.cc/qRDz1XZx/Whats-App-Image-2025-12-12-at-11-31-11-PM.jpg');"></div>
+                <div class="slide" style="background-image: url('https://i.postimg.cc/rFrK94G8/Whats-App-Image-2025-12-12-at-11-31-11-PM-(2).jpg');"></div>
+                <div class="slide" style="background-image: url('https://i.postimg.cc/mg4CzVxx/Whats-App-Image-2025-12-06-at-10-31-07-PM-(3).jpg');"></div>
+            </div>
+            <div style="position: absolute; bottom: 20px; left: 20px; color: white; z-index: 2; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+                <h3 style="color:white;">Timeless Beauty</h3>
+            </div>
+        </section>
+
+        <section id="timeline">
+            <h2 style="margin-bottom: 3rem; color: var(--deep-rose);">Our Journey</h2>
+            <div class="timeline-container">
+                <div class="timeline-card left">
+                    <div class="content-box">
+                        <h3 style="color: var(--primary-gold);">The Beginning</h3>
+                        <p style="font-size: 0.9rem; margin-top: 5px;">Where it all started.</p>
+                    </div>
+                </div>
+                <div class="timeline-card right">
+                    <div class="content-box">
+                        <img src="https://i.postimg.cc/R0XF0Lmj/Whats-App-Image-2025-12-12-at-11-31-11-PM-(1).jpg" style="width: 100%; border-radius: 5px; margin-bottom: 10px;">
+                        <h3 style="color: var(--primary-gold);">November 9th</h3>
+                        <p style="font-size: 0.9rem;">Our Anniversary. A day etched in my heart forever.</p>
+                    </div>
+                </div>
+                <div class="timeline-card left">
+                    <div class="content-box">
+                        <h3 style="color: var(--primary-gold);">Today</h3>
+                        <p style="font-size: 0.9rem;">Celebrating the most beautiful soul on earth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="message">
+            <div class="message-paper fade-in-up">
+                <span class="script-font" style="font-size: 2rem;">A Note for You</span>
+                <div id="typewriter" class="typewriter-text" style="margin-top: 20px;"></div>
+            </div>
+        </section>
+
+        <section id="interactive">
+            <h2 style="margin-bottom: 2rem;">Make a Wish</h2>
+            <button class="magic-btn" onclick="celebrate()">✨ Click for Magic ✨</button>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #888;">Turn up your volume!</p>
+        </section>
+
+        <section id="reveal">
+            <div class="reveal-content fade-in-up">
+                <h1 style="font-size: 4rem; margin-bottom: 2rem; color: var(--primary-gold); font-family: var(--font-script);">Happy Birthday!</h1>
+                <img src="https://i.postimg.cc/rFrK94G8/Whats-App-Image-2025-12-12-at-11-31-11-PM-(2).jpg" alt="Faiza Grand Reveal" class="reveal-img">
+                <p style="margin-top: 2rem; color: rgba(255,255,255,0.7);">I love you more than words can say.</p>
+            </div>
+        </section>
+
+        <footer style="padding: 2rem; text-align: center; background: #000; color: #444;">
+            <p>&copy; 2024-2025 For Faiza. Forever & Always.</p>
+        </footer>
+
+        <div class="secret-trigger" onclick="openSecret()">♥</div>
+    </main>
+
+    <div id="secret-layer" class="hidden">
+        <div class="secret-content">
+            <span class="close-secret" onclick="closeSecret()">&times;</span>
+            <h2 style="color: var(--primary-gold); margin-bottom: 20px; font-family: var(--font-script); font-size: 2.5rem;">Amar Faiza</h2>
+            <div class="bengali-text">
+                Jaan, amar Lokkhi, amar Golumolu, amar Prithibi—Happy Birthday! 🎉🎂🥳 Ajker ei shundor din ta shudhu tomar jonno. December 14th, ei din ta amar jibone shobcheye ujjol, shobcheye dami din. Ami shotti mon theke chaichi tomar ei bochor ta shanti, shofolota, ar shudhu anondo te bhora thakuk.<br><br>
+                
+                Shono, Faiza, tumi amar chokhe koto ta opurbo, sheta shudhu ami jani. Tumi amar kache shudhu 'shundor' na, tumi 'Mohot', tumi 'Oporupa'. Tomar mukher oi hashi ta, oita amar jiboner shobcheye priyo 'gaaner tune' er moto, oita dekhe amar shob klanti dure chole jay. Tomar chokher moddhe je maya ache, sheta amar jiboner shobcheye boro 'Jadu'. Oigulo te ami takale, ami amar shob dukkho bhule jai. Tomar shorir er protita curve, protita bhaaj amar kache shilper moto. Tumi Allah'r toiri shobcheye perfect creation, amar Golumolu. Tomar oi haat duto, eto shanto, eto komol, ar tomar shundor kore shajano nokh (nails) gulo... oigulo te ador korte amar khub bhalo laage. Tumi jano, amar jibone tomar jaiga ta koto ta special!<br><br>
+                
+                Amader shomporker protita shomoy, Faiza, ami kokhono bhulbo na. Protita chotto paglami, protita ador, protita hashi amar jiboner shobcheye shotti shomoy chilo. Tomake niye koto plan kortam, koto shopno dekhtam—ei shob kichu amar kache ekhono shotti. Ami mon theke bolchi, ami tomake ekhono onkkkk bhalobashi. Ei bhalobasha kono din o miththa chilo na. Ami chittobhango theke tomake doya korchi: tomar jibone jeno kono din ar kono chapa koshto na ashe, tomar shob shopno pura hok, ar tumi shudhu khushi te thako. Tumi jemon chao, temon shundor jibon pawa tomar prappo. Bhalo theko, amar jaan. Shuva Jonmodin, amar rani. ❤️
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // --- 1. LOCK SCREEN LOGIC ---
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            const error = document.getElementById('errorMsg');
+            const lockScreen = document.getElementById('lock-screen');
+            const mainContent = document.getElementById('main-content');
+            
+            // Checking for Anniversary Date OR the specific password provided
+            if(input === '09-11-2024' || input === '14-11-2024') {
+                lockScreen.style.opacity = '0';
+                setTimeout(() => {
+                    lockScreen.classList.add('hidden');
+                    mainContent.classList.remove('hidden');
+                    initAnimations(); // Start animations only after unlock
+                    
+                    // Try to play music if user interaction allows
+                    // document.getElementById('bgMusic').play().catch(e => console.log("Audio requires interaction"));
+                }, 800);
+            } else {
+                error.textContent = "Incorrect date. Try our anniversary (DD-MM-YYYY)";
+                // Shake animation effect
+                document.querySelector('.lock-input').style.transform = 'translateX(10px)';
+                setTimeout(() => {
+                    document.querySelector('.lock-input').style.transform = 'translateX(0)';
+                }, 200);
+            }
+        }
+
+        // --- 2. SLIDESHOW LOGIC ---
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function showSlides() {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slideIndex++;
+            if (slideIndex > slides.length) { slideIndex = 1 }
+            slides[slideIndex - 1].classList.add('active');
+            setTimeout(showSlides, 5000); // Change image every 5 seconds
+        }
+
+        // --- 3. SCROLL ANIMATIONS (Intersection Observer) ---
+        function initAnimations() {
+            showSlides(); // Start slideshow
+            startTypewriter(); // Prepare typewriter
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // Special trigger for typewriter
+                        if(entry.target.querySelector('#typewriter')) {
+                            typeWriterEffect();
+                        }
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            // Target elements
+            document.querySelectorAll('.timeline-card').forEach(el => observer.observe(el));
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                // Manually trigger simple fade ins via class toggle if needed, 
+                // but CSS animation runs once on load. 
+                // Resetting animation on scroll can be complex, so we stick to initial load for hero
+            });
+        }
+
+        // --- 4. TYPEWRITER EFFECT ---
+        const messageText = "To the girl who brings light to my darkest days...\n\nEvery moment with you feels like a beautiful dream I never want to wake up from. Your smile is my favorite curve, and your happiness is my life's mission. \n\nI may not say it enough, but you are the most precious gift life has given me. Today, I celebrate you, your beauty, your kindness, and the love that you are.\n\nHappy Birthday, Faiza.";
+        const typeWriterElement = document.getElementById('typewriter');
+        let i = 0;
+        let isTyping = false;
+
+        function startTypewriter() {
+            // Wait for intersection observer to trigger `typeWriterEffect`
+        }
+
+        function typeWriterEffect() {
+            if (!isTyping) {
+                isTyping = true;
+                function type() {
+                    if (i < messageText.length) {
+                        typeWriterElement.textContent += messageText.charAt(i);
+                        i++;
+                        setTimeout(type, 50);
+                    }
+                }
+                type();
+            }
+        }
+
+        // --- 5. INTERACTIVE CELEBRATION ---
+        function celebrate() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var random = function(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) { return clearInterval(interval); }
+
+                var particleCount = 50 * (timeLeft / duration);
+                
+                // Since particles fall down, start a bit higher than random
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+            
+            // Create floating hearts
+            createFloatingHeart();
+            createFloatingHeart();
+            createFloatingHeart();
+        }
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-20px';
+            heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+            heart.style.transition = 'transform 4s ease-in, opacity 4s ease-in';
+            heart.style.zIndex = '9999';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.style.transform = `translateY(-100vh) rotate(${Math.random() * 360}deg)`;
+                heart.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+
+        // --- 6. SECRET LAYER LOGIC ---
+        function openSecret() {
+            document.getElementById('secret-layer').classList.remove('hidden');
+        }
+
+        function closeSecret() {
+            document.getElementById('secret-layer').classList.add('hidden');
+        }
+
+    </script>
+</body>
+</html>
